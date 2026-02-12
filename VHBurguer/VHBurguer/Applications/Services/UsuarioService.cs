@@ -88,6 +88,71 @@ namespace VHBurguer.Applications.Services
             return LerDto(usuario);
         }
 
+        public LerUsuarioDto Adicionar(CriarUsuarioDto usuarioDto)
+        {
+            ValidarEmail(usuarioDto.Email);
+
+            if(_repository.EmailExiste(usuarioDto.Email))
+            {
+                throw new DomainException("Já existe um usuário com este e-mail");
+            }
+
+            Usuario usuario = new Usuario //criando entidade usuario
+            {
+                Nome = usuarioDto.Nome,
+                Email = usuarioDto.Email,
+                Senha = hashSenha(usuarioDto.Senha),
+                StatusUsuario = true
+            };
+
+            _repository.Adicionar(usuario);
+
+            return LerDto(usuario); ///retorna LerDto, para nao retornar o objeto com a senha 
+        }
+
+        public LerUsuarioDto Atualizar(int Id, CriarUsuarioDto usuarioDto)
+        {
+            ValidarEmail(usuarioDto.Email);
+
+            Usuario usuarioBanco = _repository.ObterPorId(Id);
+
+            if (usuarioBanco == null)
+            {
+                throw new DomainException("Usuário não encontrado. ");
+            }
+
+            ValidarEmail(usuarioDto.Email);
+
+            Usuario usuarioComMesmoEmail = _repository.ObterPorEmail(usuarioDto.Email);
+
+            if (usuarioComMesmoEmail != null && usuarioComMesmoEmail.UsuarioID != Id)
+            {
+                throw new DomainException("Já existe um usuário com este e-mail. ");
+            }
+
+            //Substitui as informacoes do banco(usuarioBanco)
+            //Inserindo as informacoes que estao vindo de usuarioDto
+            usuarioBanco.Nome = usuarioDto.Nome;
+            usuarioBanco.Email = usuarioDto.Email;
+            usuarioBanco.Senha = hashSenha(usuarioDto.Senha);
+
+            _repository.Atualizar(usuarioBanco);
+
+            return LerDto(usuarioBanco);
+        }
+
+        public void Remover(int Id)
+        {
+            Usuario usuario = _repository.ObterPorId(Id);
+
+            if(usuario == null)
+            {
+                throw new DomainException("Usuário não encontrado. ");
+            }
+
+            _repository.Remover(Id);
+        }
+
     }
 
     }
