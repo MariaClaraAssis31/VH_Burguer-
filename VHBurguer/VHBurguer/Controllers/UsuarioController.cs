@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using VHBurguer.Applications.Services;
-using VHBurguer.DTOs.Usuario;
+using VHBurguer.DTOs.UsuarioDto;
 using VHBurguer.Exceptions;
 
 namespace VHBurguer.Controllers
