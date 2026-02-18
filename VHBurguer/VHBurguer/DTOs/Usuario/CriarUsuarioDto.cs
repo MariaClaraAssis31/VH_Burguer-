@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 
-namespace VHBurguer.DTOs
+namespace VHBurguer.DTOs.Usuario
 {
     public class CriarUsuarioDto
     {
